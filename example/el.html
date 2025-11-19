@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./dist/boxie.js"></script>
+</head>
+
+<body>
+    <div id="output"></div>
+    <div id="hasilna"></div>
+    <div id="tbl"></div>
+    <div id="sib"></div>
+    <script>
+        Boxie.set("body").css({
+            backgroundColor: "blue"
+        });
+        Boxie.set('#output').fDom({
+            addElement: {
+                tag: 'div',
+                class: 'new-element',
+                text: 'Hello, Boxie!',
+                css: {
+                    color: 'blue',
+                    backgroundColor: 'lightgray',
+                    padding: '10px',
+                    borderRadius: '5px'
+                },
+                addChildren: [
+                    {
+                        tag: 'p',
+                        text: 'This is a paragraph inside the new element.'
+                    },
+                    {
+                        tag: 'a',
+                        text: 'Hello, World!',
+                        attributes: {
+                            href: '#',
+                            class: 'link'
+                        }
+                    },
+                    {
+                        tag: 'div',
+                        attributes: {
+                            class: 'nested-div'
+                        },
+                        addChildren: [
+                            {
+                                tag: 'span',
+                                text: 'Nested span inside a div.'
+                            }
+                        ],
+                        css: {
+                            backgroundColor: 'yellow',
+                        }
+                    }
+                ],
+            }
+        });
+    </script>
+    <script>
+        Boxie.ajax.get("https://jsonplaceholder.typicode.com/albums").then(response => {
+            response.map(album => {
+                /** Example output 
+                 * 
+                 * Album title: quas id dignissimos
+                 * Album ID: 1
+                 * User ID: 1
+                 *
+                 * This is a simple example of how to format the output, separate with new lines.
+                */
+                return "Album title: " + album.title + "<br />" +
+                    "Album ID: " + album.id + "<br />" +
+                    "User ID: " + album.userId;
+            }).forEach(text => {
+                Boxie.set('#hasilna').fDom({
+                    addElement: {
+                        tag: 'div',
+                        class: 'ajax-response',
+                        html: text,
+                        css: {
+                            //color: '#000',
+                            //marginBottom: '10px',
+                            color: '#fff',
+                            backgroundColor: '#212121',
+                            borderRadius: '5px',
+                            fontSize: '10px',
+                            padding: '10px',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '5px',
+                            boxShadow: '0 2px 5px rgba(0, 0, 0, 0.1)',
+                        }
+                    }
+                }).css({
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(5, 1fr)',
+                    gap: '5px',
+                    marginTop: '10px',
+                });
+            });
+        })
+    </script>
+    <script>
+        Boxie.set('#tbl').fDom([
+            {
+                addElement: {
+                    tag: "h2",
+                    text: "Header dan Tombol",
+                },
+            },
+            {
+                addElement: {
+                    tag: "button",
+                    text: "Klik Aku",
+                    attributes: {
+                        id: "myButton",
+                    },
+                    css: {
+                        padding: "10px 20px",
+                        fontSize: "16px",
+                        cursor: "pointer",
+                    },
+                }
+            },
+            {
+                addElement: {
+                    tag: "table",
+                    attributes: {
+                        id: "myTable",
+                        border: "1",
+                    },
+                    addChildren: [
+                        {
+                            tag: "tr",
+                            addChildren: [
+                                { tag: "th", text: "Nama" },
+                                { tag: "th", text: "Umur" },
+                            ],
+                        },
+                        {
+                            tag: "tr",
+                            addChildren: [
+                                { tag: "td", text: "Andi" },
+                                { tag: "td", text: "25" },
+                            ],
+                        },
+                        {
+                            tag: "tr",
+                            addChildren: [
+                                { tag: "td", text: "Budi" },
+                                { tag: "td", text: "30" },
+                            ],
+                        },
+                    ],
+                    css: {
+                        width: "50%",
+                        borderCollapse: "collapse",
+                        marginTop: "10px",
+                        color: "#fff"
+                    },
+                }
+            }
+        ]);
+    </script>
+    <script>
+        // Siblings example
+        Boxie.set('#sib').fDom({
+            addElement: {
+                tag: 'div',
+                class: 'sibling-container',
+                addChildren: [
+                    {
+                        tag: 'p',
+                        text: 'First sibling paragraph.',
+                        attributes: { class: 'sibling' },
+                        css: { color: 'red' }
+                    },
+                    {
+                        tag: 'p',
+                        text: 'Second sibling paragraph.',
+                        attributes: { class: 'sibling' },
+                        css: { color: 'green' }
+                    },
+                    {
+                        tag: 'p',
+                        text: 'Third sibling paragraph.',
+                        attributes: { class: 'sibling' },
+                        css: { color: 'white' }
+                    }
+                ],
+            }
+        });
+        Boxie.set(".sibling-container").css({
+            fontFamily: "Arial, sans-serif",
+            fontWeight: "bold",
+            fontSize: "14px"
+        })
+    </script>
+    <script>
+        Boxie.set("#myButton").on('click', function () {
+            alert("Hi World")
+        })
+    </script>
+</body>
+
+</html>

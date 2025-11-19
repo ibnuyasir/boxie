@@ -1,0 +1,53 @@
+{
+  "name": "boxiejs",
+  "version": "0.0.1",
+  "description": "A lightweight JavaScript library",
+  "main": "dist/boxie.js",
+  "module": "dist/boxie.esm.js",
+  "types": "dist/boxie.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/boxie.esm.js",
+      "require": "./dist/boxie.js",
+      "types": "./dist/boxie.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node esbuild.config.js",
+    "dev": "node esbuild.config.js --watch",
+    "test": "echo \"No tests specified\" && exit 0",
+    "lint": "eslint src",
+    "format": "prettier --write .",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "dom",
+    "ajax",
+    "javascript",
+    "library"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ibnuyasir/boxiejs"
+  },
+  "bugs": {
+    "url": "https://github.com/ibnuyasir/boxiejs/issues"
+  },
+  "homepage": "https://github.com/ibnuyasir/boxiejs#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.19.0",
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0"
+  },
+  "dependencies": {
+    "express": "5.1.0"
+  }
+}
